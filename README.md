@@ -11,18 +11,19 @@ This project follows along with **CS50's Introduction to Artificial Intelligence
 - Splits the data: 60% for training, 40% for testing (never seen during training)
 - Builds a small neural network:
   - 1 hidden layer, 8 units, ReLU activation
-  - 1 output unit, sigmoid activation (outputs probability of being counterfeit)
+  - 1 output unit, sigmoid activation (outputs the probability that the note is genuine)
 - Trains for 20 epochs using the Adam optimizer and binary cross-entropy loss
 - Evaluates final accuracy on the held-out test set
 
 ## Result
 
-On the test set (data the model never saw during training), the model reached:
+Accuracy on the test set over 10 runs, each with a new random split and new starting weights (TensorFlow 2.22, CPU):
 
-```
-Accuracy: ~97.6%
-Loss: ~0.12
-```
+| Mean | Median | Lowest | Highest |
+|---|---|---|---|
+| 96.9% | 97.7% | 89.3% | 100.0% |
+
+The script sets no random seed, so a single run can land anywhere in this range. The data also contains 24 duplicate rows, so a few test samples may also appear in the training set.
 
 ## How to run it
 
@@ -49,4 +50,6 @@ This project demonstrates the core building blocks of a neural network:
 
 ## Credit
 
-Dataset and original exercise from Harvard's **CS50 AI** course (cs50.harvard.edu/ai).
+`banknotes.py` is based on the lecture example [`banknotes/banknotes.py`](https://cdn.cs50.net/ai/2020/spring/lectures/5/src5/banknotes/banknotes.py) by CS50 AI (Brian Yu and David J. Malan, Harvard), and `banknotes.csv` is the data file from the same lecture. My changes: the data is converted to NumPy arrays, and the input shape is declared in its own `Input` layer, so that it runs on current Keras versions.
+
+CS50 AI material is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), which also applies to this code.
