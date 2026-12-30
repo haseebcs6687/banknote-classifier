@@ -1,3 +1,4 @@
 tensorflow
 scikit-learn
-numpy
+# TensorFlow 2.22 fails to import with NumPy 2.6.
+numpy<2.5
